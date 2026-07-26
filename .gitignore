@@ -1,0 +1,23 @@
+# Python Virtual Environment
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*py.[cod]
+
+# Environment Variables
+.env
+.env.*
+
+# VS Code Settings
+.vscode/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# AI Model Files
+*.pt
+*.pth
+*.onnx
