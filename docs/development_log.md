@@ -34,3 +34,47 @@ July 30–31, 2026
 - Expand the configuration system.
 - Begin building the application architecture.
 - Continue documenting development as new features are added.
+
+---
+
+## Session 2 – Product Vision and Development Architecture
+
+### Date
+
+August 9, 2026
+
+### Objectives
+
+- Refine Prism's long-term product vision.
+- Establish a public/private development strategy.
+- Define the platform's core feature architecture.
+- Clarify how Prism differs from traditional video monitoring and broader command-and-control platforms.
+
+### Completed
+
+- Established separate public and private Prism repositories.
+- Defined guidelines for separating portfolio-safe work from private development.
+- Refined Prism around the core model: Observe, Remember, Compare, and Explain.
+- Defined persistent visual scene intelligence as the primary focus of the platform.
+- Revised the planned feature set to focus on visual understanding over time.
+- Added Intelligent Replay to the product vision.
+- Added Scene State, Visual Event Graph, Before/After Intelligence, Event Similarity Search, Analyst Feedback, and Automated Shift Handoff.
+- Defined recorded video, controlled demo scenarios, and live camera feeds as future visual input methods.
+- Refined the intended Prism interface around live awareness, memory, investigation, replay, and briefings.
+- Updated `prism_vision.md`.
+- Created `feature_architecture.md`.
+
+### Lessons Learned
+
+- Product scope is as important as technical implementation.
+- A strong system should have a clear problem it is designed to solve rather than simply accumulating features.
+- Public documentation can communicate product capabilities without exposing proprietary implementation details.
+- Recorded video can provide controlled and repeatable test data for computer vision development.
+- Human-centered AI systems should surface evidence and context while preserving human judgment.
+
+### Next Steps
+
+- Return to application development.
+- Expand Prism's configuration system.
+- Begin building the visual input architecture.
+- Prepare Prism to accept recorded video as its first real data source.
