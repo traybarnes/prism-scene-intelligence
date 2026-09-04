@@ -78,3 +78,51 @@ August 9, 2026
 - Expand Prism's configuration system.
 - Begin building the visual input architecture.
 - Prepare Prism to accept recorded video as its first real data source.
+
+---
+
+## Session 3 – Recorded Video Ingestion
+
+### Date
+
+September 3, 2026
+
+### Objectives
+
+- Begin Prism's visual input architecture.
+- Prepare the project for computer vision development.
+- Add recorded video as Prism's first real visual data source.
+- Verify that Prism can open and process video frames successfully.
+
+### Completed
+
+- Created a dedicated Python virtual environment for Prism.
+- Installed OpenCV.
+- Added a local sample video directory.
+- Updated `.gitignore` so local sample footage is not committed to GitHub.
+- Added a configurable video path in `config.py`.
+- Successfully opened a recorded MP4 using OpenCV.
+- Read the first video frame and verified its dimensions.
+- Displayed the first frame successfully.
+- Added continuous frame reading.
+- Added video playback through OpenCV.
+- Added keyboard-controlled playback exit using the `Q` key.
+- Added clean release of the video resource.
+- Committed and pushed the recorded video ingestion milestone.
+
+### Lessons Learned
+
+- A video is processed as a sequence of individual image frames.
+- `cv2.VideoCapture()` creates access to a video source.
+- `video.read()` retrieves one frame at a time.
+- OpenCV returns both a success value and the image data for each frame.
+- A `while` loop allows Prism to continuously process incoming frames.
+- Local development data should not automatically be committed to GitHub.
+- Video resources should be released when processing is complete.
+
+### Next Steps
+
+- Separate video input logic from `main.py`.
+- Create a reusable visual input module.
+- Prepare the architecture to support both recorded video and future live camera sources.
+- Begin frame-processing functionality.
