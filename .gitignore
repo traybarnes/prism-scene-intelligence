@@ -21,3 +21,6 @@ Thumbs.db
 *.pt
 *.pth
 *.onnx
+
+# Local sample video files
+data/sample_videos/
