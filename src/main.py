@@ -3,7 +3,7 @@ import cv2
 from config import APP_NAME, APP_VERSION, WINDOW_TITLE, VIDEO_PATH
 from inputs.video_input import VideoInput
 from processing.frame_processor import FrameProcessor
-
+from detection.object_detector import ObjectDetector
 
 def main():
     print(f"Welcome to {APP_NAME}")
@@ -13,6 +13,7 @@ def main():
 
     video_source = VideoInput(VIDEO_PATH)
     frame_processor = FrameProcessor()
+    object_detector = ObjectDetector()
 
     if video_source.is_opened():
         print("Video opened successfully.")
@@ -41,7 +42,10 @@ def main():
         grayscale_frame = frame_processor.convert_to_grayscale(resized_frame)
         blurred_frame = frame_processor.blur_frame(grayscale_frame)
 
-        cv2.imshow("Prism - Video", blurred_frame)
+        results = object_detector.detect(resized_frame)
+        annotated_frame = results[0].plot()
+
+        cv2.imshow("Prism - Video", annotated_frame)
 
         if cv2.waitKey(30) & 0xFF == ord("q"):
             break
