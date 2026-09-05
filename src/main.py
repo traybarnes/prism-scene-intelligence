@@ -42,8 +42,9 @@ def main():
         grayscale_frame = frame_processor.convert_to_grayscale(resized_frame)
         blurred_frame = frame_processor.blur_frame(grayscale_frame)
 
-        results = object_detector.detect(resized_frame)
-        annotated_frame = results[0].plot()
+        detections, annotated_frame = object_detector.detect(resized_frame)
+
+        print(f"Prism detected {len(detections)} objects.")
 
         cv2.imshow("Prism - Video", annotated_frame)
 
