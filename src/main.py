@@ -2,6 +2,7 @@ import cv2
 
 from config import APP_NAME, APP_VERSION, WINDOW_TITLE, VIDEO_PATH
 from inputs.video_input import VideoInput
+from processing.frame_processor import FrameProcessor
 
 
 def main():
@@ -11,6 +12,7 @@ def main():
     print(f"Video Path: {VIDEO_PATH}")
 
     video_source = VideoInput(VIDEO_PATH)
+    frame_processor = FrameProcessor()
 
     if video_source.is_opened():
         print("Video opened successfully.")
@@ -18,13 +20,28 @@ def main():
         print("Error: Video could not be opened.")
         return
 
+    dimensions_printed = False
+
     while True:
         success, frame = video_source.read_frame()
 
         if not success:
             break
 
-        cv2.imshow("Prism - Video", frame)
+        if not dimensions_printed:
+            height, width, channel = frame_processor.get_frame_dimensions(frame)
+
+            print(f"Frame Height: {height}")
+            print(f"Frame Width: {width}")
+            print(f"Frame Channels: {channel}")
+
+            dimensions_printed = True
+
+        resized_frame = frame_processor.resize_frame(frame, 960, 540)
+        grayscale_frame = frame_processor.convert_to_grayscale(resized_frame)
+        blurred_frame = frame_processor.blur_frame(grayscale_frame)
+
+        cv2.imshow("Prism - Video", blurred_frame)
 
         if cv2.waitKey(30) & 0xFF == ord("q"):
             break

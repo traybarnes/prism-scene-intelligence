@@ -111,3 +111,22 @@ Summarize significant activity, unresolved observations, and relevant evidence a
 
 ### Dashboard
 Provide a visual workspace for live awareness, historical investigation, replay, insights, and system interaction.
+## Processing Multiple Operations
+
+Frame-processing operations can be chained together.
+
+For example:
+
+Original Frame
+    ↓
+Resize
+    ↓
+Grayscale
+    ↓
+Processed Frame
+
+In the current test, Prism receives a 1920 × 1080 color frame, resizes it to 960 × 540, and then converts the resized frame to grayscale.
+
+Each operation returns a new frame. This allows the original frame to remain available while processed versions are created for different purposes.
+
+This same pipeline structure can later be used to prepare frames for computer vision models.
