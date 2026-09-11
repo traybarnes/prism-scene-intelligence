@@ -4,6 +4,7 @@ from config import APP_NAME, APP_VERSION, WINDOW_TITLE, VIDEO_PATH
 from inputs.video_input import VideoInput
 from processing.frame_processor import FrameProcessor
 from detection.object_detector import ObjectDetector
+from tracking.object_tracker import ObjectTracker
 
 def main():
     print(f"Welcome to {APP_NAME}")
@@ -14,6 +15,7 @@ def main():
     video_source = VideoInput(VIDEO_PATH)
     frame_processor = FrameProcessor()
     object_detector = ObjectDetector()
+    object_tracker = ObjectTracker()
 
     if video_source.is_opened():
         print("Video opened successfully.")
@@ -43,6 +45,15 @@ def main():
         blurred_frame = frame_processor.blur_frame(grayscale_frame)
 
         detections, annotated_frame = object_detector.detect(resized_frame)
+
+        tracking_result = object_tracker.track(resized_frame)
+
+        for box in tracking_result.boxes:
+            if box.id is not None:
+
+                track = object_tracker.format_track(box)
+
+                print(track)
 
         print(f"Prism detected {len(detections)} objects.")
 
